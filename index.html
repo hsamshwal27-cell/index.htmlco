@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد يا فاطمة ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Naskh Arabic', serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 25%, #8b5cf6 50%, #ec4899 75%, #f43f5e 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .arabic-font {
+            font-family: 'Amiri', serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #fbbf24 0%, #f472b6 50%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 30px rgba(251, 191, 36, 0.4); }
+            50% { box-shadow: 0 0 60px rgba(236, 72, 153, 0.6); }
+        }
+        
+        .message-card {
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+        
+        .message-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        
+        .message-card:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .heart-beat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.05); }
+        }
+        
+        .star-twinkle {
+            animation: twinkle 3s ease-in-out infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #fbbf24;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #fbbf24; }
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: #fbbf24;
+            animation: confetti-fall 4s linear forwards;
+            z-index: 100;
+        }
+        
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.6;
+            animation: blob-move 20s infinite alternate;
+        }
+        
+        @keyframes blob-move {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, -50px) scale(1.1); }
+        }
+        
+        .section-bg {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            margin: 20px;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body class="text-white relative">
+
+    <!-- Animated Background Blobs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="blob w-96 h-96 bg-yellow-400 top-0 left-0 animate-pulse"></div>
+        <div class="blob w-96 h-96 bg-pink-500 top-1/3 right-0" style="animation-delay: -5s;"></div>
+        <div class="blob w-96 h-96 bg-blue-400 bottom-0 left-1/3" style="animation-delay: -10s;"></div>
+        <div class="blob w-80 h-80 bg-purple-500 top-1/2 left-1/2" style="animation-delay: -15s;"></div>
+    </div>
+
+    <!-- Floating particles -->
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center px-4 overflow-hidden z-10">
+        <div class="z-10 text-center space-y-8 max-w-5xl mx-auto">
+            <div class="floating">
+                <div class="text-8xl mb-6 heart-beat drop-shadow-2xl">🎂</div>
+            </div>
+            
+            <h1 class="text-5xl md:text-8xl font-bold arabic-font gradient-text mb-6 leading-tight drop-shadow-lg">
+                عيد ميلاد سعيد يا فاطمة
+            </h1>
+            
+            <div class="glass-card rounded-3xl p-8 md:p-10 max-w-3xl mx-auto pulse-glow">
+                <p class="text-2xl md:text-3xl text-white leading-relaxed typewriter font-bold" style="animation-delay: 1s;">
+                    يماي العين... محور الكون كله ❤️
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mt-10 max-w-4xl">
+                <span class="px-5 py-3 rounded-full bg-white/20 border-2 border-white/50 text-white font-bold hover:bg-white/30 transition-all hover:scale-110 cursor-pointer">فطم</span>
+                <span class="px-5 py-3 rounded-full bg-yellow-400/30 border-2 border-yellow-300 text-yellow-100 font-bold hover:bg-yellow-400/40 transition-all hover:scale-110 cursor-pointer">فطوم</span>
+                <span class="px-5 py-3 rounded-full bg-pink-400/30 border-2 border-pink-300 text-pink-100 font-bold hover:bg-pink-400/40 transition-all hover:scale-110 cursor-pointer">سارة</span>
+                <span class="px-5 py-3 rounded-full bg-purple-400/30 border-2 border-purple-300 text-purple-100 font-bold hover:bg-purple-400/40 transition-all hover:scale-110 cursor-pointer">سرسورة</span>
+                <span class="px-5 py-3 rounded-full bg-rose-400/30 border-2 border-rose-300 text-rose-100 font-bold hover:bg-rose-400/40 transition-all hover:scale-110 cursor-pointer">سوسة</span>
+                <span class="px-5 py-3 rounded-full bg-cyan-400/30 border-2 border-cyan-300 text-cyan-100 font-bold hover:bg-cyan-400/40 transition-all hover:scale-110 cursor-pointer">بنتي</span>
+                <span class="px-5 py-3 rounded-full bg-indigo-400/30 border-2 border-indigo-300 text-indigo-100 font-bold hover:bg-indigo-400/40 transition-all hover:scale-110 cursor-pointer">حبيبة بابي</span>
+                <span class="px-5 py-3 rounded-full bg-emerald-400/30 border-2 border-emerald-300 text-emerald-100 font-bold hover:bg-emerald-400/40 transition-all hover:scale-110 cursor-pointer">دلوعة بابتيو</span>
+                <span class="px-5 py-3 rounded-full bg-violet-400/30 border-2 border-violet-300 text-violet-100 font-bold hover:bg-violet-400/40 transition-all hover:scale-110 cursor-pointer">ثموتي</span>
+                <span class="px-5 py-3 rounded-full bg-fuchsia-400/30 border-2 border-fuchsia-300 text-fuchsia-100 font-bold hover:bg-fuchsia-400/40 transition-all hover:scale-110 cursor-pointer">توتي</span>
+                <span class="px-5 py-3 rounded-full bg-sky-400/30 border-2 border-sky-300 text-sky-100 font-bold hover:bg-sky-400/40 transition-all hover:scale-110 cursor-pointer">طفلة</span>
+                <span class="px-5 py-3 rounded-full bg-lime-400/30 border-2 border-lime-300 text-lime-100 font-bold hover:bg-lime-400/40 transition-all hover:scale-110 cursor-pointer">فتملي</span>
+                <span class="px-5 py-3 rounded-full bg-orange-400/30 border-2 border-orange-300 text-orange-100 font-bold hover:bg-orange-400/40 transition-all hover:scale-110 cursor-pointer">ثوثة</span>
+                <span class="px-5 py-3 rounded-full bg-red-400/30 border-2 border-red-300 text-red-100 font-bold hover:bg-red-400/40 transition-all hover:scale-110 cursor-pointer">يبنت أبوها</span>
+                <span class="px-5 py-3 rounded-full bg-blue-400/30 border-2 border-blue-300 text-blue-100 font-bold hover:bg-blue-400/40 transition-all hover:scale-110 cursor-pointer">يمه بنيتي</span>
+            </div>
+
+            <div class="mt-16 animate-bounce">
+                <svg class="w-12 h-12 mx-auto text-yellow-300 drop-shadow-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="py-20 px-4 relative z-10">
+        <div class="max-w-5xl mx-auto section-bg glass-card">
+            <div class="relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-yellow-400/30 to-pink-500/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                
+                <h2 class="text-4xl md:text-5xl font-bold arabic-font text-yellow-300 mb-10 text-center drop-shadow-lg">قصتنا من 9 شهور... بس حسينا إننا نعرف بعض من الأحلام ✨</h2>
+                
+                <div class="space-y-8 text-xl text-white leading-relaxed relative z-10">
+                    <div class="bg-white/10 rounded-2xl p-6 border-r-4 border-yellow-400 hover:bg-white/20 transition-all">
+                        <span class="text-yellow-300 font-bold text-2xl block mb-2">🎬 أول لقاء:</span>
+                        <p>في اليوتيوب، كتبتِ "حسام الطفل الخايس" 😅... ومن ساعتها بقيتِ <span class="text-pink-300 font-bold">حبيبة بابي</span> ❤️</p>
+                    </div>
+                    
+                    <div class="bg-white/10 rounded-2xl p-6 border-r-4 border-pink-400 hover:bg-white/20 transition-all">
+                        <span class="text-pink-300 font-bold text-2xl block mb-2">💫 تواصل الروح:</span>
+                        <p>إحساس إن <span class="text-yellow-300 font-bold">أرواحنا تتآلف وتطمئن لبعض</span>... من عالم الغيب قبل الخلق</p>
+                    </div>
+                    
+                    <div class="bg-white/10 rounded-2xl p-6 border-r-4 border-purple-400 hover:bg-white/20 transition-all">
+                        <span class="text-purple-300 font-bold text-2xl block mb-2">🗣️ لغتنا الخاصة:</span>
+                        <p class="text-2xl font-bold text-center my-4 text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-pink-400">
+                            ثيثو • ثيثوتي • ثموتي • تفولات • سلتش • جريدة • افث
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white/10 rounded-2xl p-6 border-r-4 border-cyan-400 hover:bg-white/20 transition-all">
+                        <span class="text-cyan-300 font-bold text-2xl block mb-2">😂 الموقف المضحك:</span>
+                        <p class="text-2xl text-center font-bold">"انطيني طيزك" 😭😂</p>
+                        <p class="text-center mt-2">وضحكنا... يا <span class="text-yellow-300">فطستِني</span> يا فطوم!</p>
+                    </div>
+                </div>
+
+                <div class="mt-10 flex justify-center">
+                    <div class="bg-gradient-to-r from-yellow-400/30 via-pink-500/30 to-purple-500/30 rounded-3xl p-8 text-center border-2 border-white/30 pulse-glow">
+                        <p class="text-3xl font-bold text-white mb-3">🎉 16 سنة ونص من الجمال والبراءة 🎉</p>
+                        <p class="text-xl text-yellow-200">مواليد 2009 - الرقم <span class="text-4xl font-bold text-yellow-400">9</span> المفضل لينا ❤️</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Messages Section -->
+    <section class="py-20 px-4 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-5xl md:text-6xl font-bold arabic-font text-center gradient-text mb-16 drop-shadow-lg">17 رسالة من قلبي لقلبكِ 💌</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="messages-container">
+                <!-- Messages will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Love Meter -->
+    <section class="py-20 px-4 relative z-10 overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold arabic-font text-pink-300 mb-10 drop-shadow-lg">مقياس الحب ❤️</h2>
+            
+            <div class="glass-card rounded-3xl p-10 border-2 border-pink-400/50">
+                <div class="relative h-80 flex items-center justify-center">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-56 h-56 rounded-full border-4 border-pink-400/40 animate-ping absolute"></div>
+                        <div class="w-48 h-48 rounded-full bg-gradient-to-br from-yellow-400 via-pink-500 to-purple-600 flex items-center justify-center text-8xl cursor-pointer hover:scale-125 transition-all duration-300 shadow-2xl" onclick="explodeLove()">
+                            ❤️
+                        </div>
+                    </div>
+                    
+                    <!-- Orbiting hearts -->
+                    <div class="absolute w-full h-full animate-spin" style="animation-duration: 10s;">
+                        <span class="absolute top-0 left-1/2 -translate-x-1/2 text-3xl">💝</span>
+                    </div>
+                    <div class="absolute w-full h-full animate-spin" style="animation-duration: 15s; animation-direction: reverse;">
+                        <span class="absolute bottom-0 left-1/2 -translate-x-1/2 text-3xl">💖</span>
+                    </div>
+                </div>
+                
+                <p class="text-2xl text-white mt-8 font-bold">اضغط على القلب 💝</p>
+                <div id="love-explosion" class="hidden mt-6">
+                    <p class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-pink-500">أحبكِ بجنون يا فاطمة! 🎉</p>
+                    <p class="text-xl text-white mt-4">إنتِ كل حاجة حلوة في حياتي ❤️</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Section -->
+    <section class="py-32 px-4 relative z-10">
+        <div class="max-w-5xl mx-auto text-center space-y-10">
+            <div class="glass-card rounded-3xl p-12 md:p-16 pulse-glow border-2 border-white/40">
+                <h2 class="text-5xl md:text-7xl font-bold arabic-font gradient-text mb-8 drop-shadow-2xl">الله يرعاكِ بحفظه 🤲</h2>
+                <p class="text-2xl md:text-3xl text-white leading-relaxed mb-10 font-bold">
+                    دعاؤنا نتغير للأفضل ونكون خير لبعض...<br>
+                    ونتزوج ونعيش <span class="text-yellow-300">حياة زوجية لطيفة</span> تجبر قلوبنا ❤️
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4 text-lg">
+                    <span class="px-6 py-3 rounded-full bg-teal-500/40 text-white font-bold border-2 border-teal-300 shadow-lg">💚 الفيروزي</span>
+                    <span class="px-6 py-3 rounded-full bg-amber-600/40 text-white font-bold border-2 border-amber-300 shadow-lg">🤎 البني</span>
+                    <span class="px-6 py-3 rounded-full bg-indigo-500/40 text-white font-bold border-2 border-indigo-300 shadow-lg">🌙 من العشاء للفجر</span>
+                </div>
+            </div>
+
+            <div class="mt-16 text-white/80 text-lg font-bold">
+                صنع بحب لـ <span class="text-yellow-300 text-2xl">فاطمة</span> | 2024 ❤️
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Messages data
+        const messages = [
+            { text: "يماي العين، النهاردة عيد ميلاد محور الكون كله\nربنا يخليكي ليا يا فطوم ويحفظكي بحفظه يا أغلى من روحي", color: "from-yellow-400 to-amber-500", border: "border-yellow-400" },
+            { text: "يا سرسورة يا دلوعة بابتيو، سنة جديدة من جمالك يا ثموتي\nكل سنة وأنتي طفلة بريئة وقنوعة وملاكي الخاص", color: "from-purple-400 to-violet-500", border: "border-purple-400" },
+            { text: "يا يمه بنيتي يا آية من الجمال، عيد ميلادك النهاردة فرحة لقلبي\nربنا يجبر بخاطرك زي ما بتجبري بخاطري يا حنونة", color: "from-pink-400 to-rose-500", border: "border-pink-400" },
+            { text: "يا زوشتي يا سعادتي، من 9 شهور وإحنا روحين في روح\nوالنهاردة بقالك 16 سنة ونص يا فاطمة الجميلة", color: "from-amber-400 to-orange-500", border: "border-amber-400" },
+            { text: "يا روح روحي يا فتملي، يا اللي شفتكي في اليوتيوب وقلتي الطفل الخايس\nدلوقتي بقيتي حبيبة بابي وكل حاجة حلوة في حياتي", color: "from-rose-400 to-red-500", border: "border-rose-400" },
+            { text: "يا يبنت أبوها يا ثوثة، يا اللي تفهميني من غير ما أتكلم\nعيد ميلاد سعيد يا أنثى حقيقية بتذوبني بحرف واحدة", color: "from-cyan-400 to-blue-500", border: "border-cyan-400" },
+            { text: "يا دلوعة يا توتي، يا اللي تضحكي على تصرفاتي الطفولية وتقولي فطست\nالنهاردة هفطس من الفرحة عشان عيد ميلادك يا جميلة", color: "from-indigo-400 to-purple-500", border: "border-indigo-400" },
+            { text: "يا محور الكون يا عيونه، يا اللي عندك صرنا أصدقاء ودلوقتي عشاق\nكل سنة وأنتي ذوقية ومميزة ونادرة زي ما أنتي", color: "from-emerald-400 to-teal-500", border: "border-emerald-400" },
+            { text: "يا بنتي يا سوسة، يا اللي عالمنا فيه ثيثو وسلتش وتفولات\nعيد ميلاد سعيد يا حبيبتي اللي روحي تطمن لروحك", color: "from-violet-400 to-purple-500", border: "border-violet-400" },
+            { text: "يا سارة يا طفلة، يا اللي عايشين في عالم الغيب قبل الخلق\nالنهاردة بنحتفل بعيد ميلاد روحي التانية يا فطم", color: "from-fuchsia-400 to-pink-500", border: "border-fuchsia-400" },
+            { text: "يا حبيبة بابي يا آية من الراحة، يا اللي لونكِ الفيروزي والبني\nربنا يحققلنا حلم الزوجية والخير لبعض يا متواضعة", color: "from-sky-400 to-cyan-500", border: "border-sky-400" },
+            { text: "يا ثموتي يا فطوم، يا اللي بنتكلم من العشاء للفجر\nعيد ميلاد سعيد يا صادقة يا اللي تحبيني بصدق", color: "from-lime-400 to-green-500", border: "border-lime-400" },
+            { text: "يا يماي العين يا فتملي، يا اللي تزعلي من ذكر النسوان\nأنا ملككِ يا غالية وحدكِ مالكشِ بديل في قلبي", color: "from-red-400 to-rose-500", border: "border-red-400" },
+            { text: "يا زوشتي يا سعادتي، يا اللي تحبي المفاجآت مش الهدايا\nالنهاردة مفاجأة عيد ميلادك إني بحبكِ أكتر من أمس", color: "from-orange-400 to-amber-500", border: "border-orange-400" },
+            { text: "يا روحي يا سرسورة، يا اللي تزعلي من البرود والغضب\nأنا دافي عشانكِ يا حنونة وهفضل دافي طول عمري", color: "from-blue-400 to-indigo-500", border: "border-blue-400" },
+            { text: "يا ثيثوتي يا يمه بنيتي، يا اللي قولتي انطيني طيزك وضحكنا\nعيد ميلاد سعيد يا مضحكة يا اللي بتفرحي قلبي", color: "from-teal-400 to-cyan-500", border: "border-teal-400" },
+                        { text: "يا فاطمة يا دعائي، يا 9/2009 يا رقمي المفضل\nالله يرعاكِ بحفظه يا حبيبتي ويخليكِ ليا للأبد", color: "from-purple-400 to-pink-500", border: "border-purple-400" }
+        ];
+
+        // Render messages
+        const container = document.getElementById('messages-container');
+        messages.forEach((msg, index) => {
+            const card = document.createElement('div');
+            card.className = `message-card rounded-2xl p-6 ${msg.border} border-2 cursor-pointer`;
+            card.innerHTML = `
+                <div class="bg-gradient-to-r ${msg.color} bg-clip-text text-transparent text-sm font-bold mb-3 text-lg">رسالة ${index + 1} من 17 💌</div>
+                <p class="text-white leading-relaxed whitespace-pre-line text-lg font-bold">${msg.text}</p>
+                <div class="mt-4 text-3xl animate-bounce">💝</div>
+            `;
+            container.appendChild(card);
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.message-card').forEach(card => observer.observe(card));
+
+        // Love explosion
+        function explodeLove() {
+            const explosion = document.getElementById('love-explosion');
+            explosion.classList.remove('hidden');
+            
+            // Confetti only (no fireworks)
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = ['#fbbf24', '#f472b6', '#60a5fa', '#34d399'][Math.floor(Math.random() * 4)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+
+            setTimeout(() => {
+                explosion.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 100; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'absolute rounded-full star-twinkle';
+            const size = Math.random() * 4 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.background = ['#fbbf24', '#f472b6', '#60a5fa', '#ffffff'][Math.floor(Math.random() * 4)];
+            particle.style.animationDelay = Math.random() * 3 + 's';
+            particle.style.opacity = Math.random() * 0.7 + 0.3;
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
+
